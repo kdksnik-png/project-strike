@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROJECT STRIKE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10141c;color:white;
+ font-family:Arial,sans-serif;
+ min-height:100vh;display:grid;place-items:center;
+}
+main{width:92%;max-width:480px;text-align:center}
+h1{font-size:38px;letter-spacing:3px}
+h1 span{color:#e9a52d}
+.subtitle{color:#929baa}
+.panel{
+ background:#1b2330;border:1px solid #354153;
+ border-radius:14px;padding:22px;margin-top:24px;
+}
+button{
+ width:100%;padding:16px;margin-top:12px;
+ border:0;border-radius:9px;font-size:16px;
+ font-weight:bold;background:#e9a52d;color:#151515;
+}
+button.secondary{background:#303c4e;color:white}
+#arena{display:none}
+#target{
+ margin:30px auto;width:90px;height:90px;
+ border:5px solid #e9a52d;border-radius:50%;
+ display:grid;place-items:center;font-size:35px;
+ cursor:pointer;touch-action:manipulation;
+}
+.stat{display:flex;justify-content:space-between;margin:12px 0}
+</style>
+</head>
+<body>
+<main>
+ <h1>PROJECT <span>STRIKE</span></h1>
+ <p class="subtitle">ONLINE ARENA · ALPHA 0.1</p>
+
+ <section class="panel" id="menu">
+  <h2>Главное меню</h2>
+  <p>Добро пожаловать на арену</p>
+  <button onclick="startGame()">НАЧАТЬ ИГРУ</button>
+  <button class="secondary" onclick="alert('Инвентарь появится в следующей версии!')">ИНВЕНТАРЬ</button>
+  <button class="secondary" onclick="alert('Медали появятся в следующей версии!')">МЕДАЛИ</button>
+  <div class="stat"><span>GOLD</span><b id="gold">0</b></div>
+ </section>
+
+ <section class="panel" id="arena">
+  <h2>Тренировочная арена</h2>
+  <div class="stat"><span>Очки</span><b id="score">0</b></div>
+  <p>Нажимай на энергетическую мишень!</p>
+  <div id="target" onclick="hit()">✦</div>
+  <button class="secondary" onclick="stopGame()">В МЕНЮ</button>
+ </section>
+</main>
+<script>
+let score=0,gold=0;
+function startGame(){
+ score=0;
+ document.getElementById('score').textContent=score;
+ document.getElementById('menu').style.display='none';
+ document.getElementById('arena').style.display='block';
+}
+function hit(){
+ score+=1;
+ document.getElementById('score').textContent=score;
+}
+function stopGame(){
+ document.getElementById('arena').style.display='none';
+ document.getElementById('menu').style.display='block';
+}
+</script>
+</body>
+</html>
+
+HTML
